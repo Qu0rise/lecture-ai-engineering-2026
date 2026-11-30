@@ -1,0 +1,18 @@
+[server] glossary: コマンドで起動（uv run python -m app.mcp_server）
+[server] fetch: コマンドで起動（uvx mcp-server-fetch==2026.11.11 --no-readability-js）
+[server] aws: URL に接続（https://knowledge-mcp.global.api.aws）
+[model] gemini-3.5-flash-lite
+[tools] MCP サーバー（app/mcp_servers.json）
+それでは、第2回の内容から確認問題を出します！
+
+**【第2回 確認問題】**
+Q. 「過学習」とはどのような状態を指すでしょうか？ また、それに気づくためにはどのように性能を測るべきでしょうか？
+
+ご自身の言葉で考えてみてくださいね。答え合わせをしたいときはいつでもお声がけください！
+
+（関連する回：第2回）
+
+--- trace ---
+[tool call]   glossary_make_quiz({'lecture': 2})
+[tool return] glossary_make_quiz -> {"question": "「過学習」の意味は？", "answer": "学習データにだけ過度に適合し、未知の入力に対する性能が落ちる状態。学習に使わない検証データで性能を測って気づく。"}…
+[usage] 入力 5,794 tokens / 出力 100 tokens / モデル応答 2 回

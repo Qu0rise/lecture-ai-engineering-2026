@@ -86,6 +86,9 @@ def get_lecture_summary(lecture: int) -> str:
     return path.read_text(encoding="utf-8")
 
 
+TOTAL_LECTURES = 13  # AIE2026 は全13回
+
+
 def make_quiz(lecture: int) -> str:
     """指定した回（1始まりの整数）の用語から1つを選び、確認問題と答えを返す。
 
@@ -93,13 +96,21 @@ def make_quiz(lecture: int) -> str:
     ある回の復習問題を求められたときに使う。問題と答えが
     {"question": "...", "answer": "..."} の JSON で返るので、
     それをもとに出題し、答えは利用者が考えたあとに示す。
+    出題できないときは、理由と出題できる回を書いた文が返る。
     """
+    available = sorted({e["lecture"] for e in load_glossary()})
+    listed = ", ".join(str(n) for n in available)
+    if not 1 <= lecture <= TOTAL_LECTURES:
+        return (
+            f"第{lecture}回はありません。AIE2026 は全{TOTAL_LECTURES}回なので、"
+            f"lecture には 1〜{TOTAL_LECTURES} を指定してください。"
+            f"いま用語集から出題できる回: {listed}"
+        )
     candidates = [e for e in load_glossary() if e["lecture"] == lecture]
     if not candidates:
-        available = sorted({e["lecture"] for e in load_glossary()})
         return (
-            f"第{lecture}回の用語は用語集にありません。"
-            f"出題できる回: {', '.join(str(n) for n in available)}"
+            f"第{lecture}回は講座の範囲内ですが、用語集にまだこの回の用語がないため出題できません。"
+            f"出題できる回: {listed}"
         )
     entry = random.choice(candidates)
     return json.dumps(

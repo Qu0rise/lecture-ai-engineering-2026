@@ -1,0 +1,20 @@
+[server] glossary: コマンドで起動（uv run python -m app.mcp_server）
+[server] fetch: コマンドで起動（uvx mcp-server-fetch==2026.11.11 --no-readability-js）
+[server] aws: URL に接続（https://knowledge-mcp.global.api.aws）
+[model] gemini-3.5-flash-lite
+[tools] MCP サーバー（app/mcp_servers.json）
+第8回の確認問題を作成しようといたしましたが、現時点では第8回の用語が用語集に登録されていないため、出題することができません。
+
+現在、確認問題を出題できる回は以下のとおりです。
+- 第1回
+- 第2回
+- 第3回
+- 第4回
+- 第6回
+
+もしよろしければ、上記のいずれかの回のクイズを作成いたしますので、ご希望の回をお知らせください！
+
+--- trace ---
+[tool call]   glossary_make_quiz({'lecture': 8})
+[tool return] glossary_make_quiz -> 第8回は講座の範囲内ですが、用語集にまだこの回の用語がないため出題できません。出題できる回: 1, 2, 3, 4, 6…
+[usage] 入力 5,787 tokens / 出力 112 tokens / モデル応答 2 回
